@@ -1,0 +1,29 @@
+sap.ui.define([
+    "sap/ui/core/mvc/Controller",
+    "sap/ui/model/json/JSONModel"
+], (Controller, JSONModel) => {
+    "use strict";
+
+    return Controller.extend("formlisttablebinding.controller.View1", {
+        onInit() {
+            var oData={
+                student:{
+                    name: "Shuhani",
+                    id: "02"
+                },
+                detail:[
+                    {name:"Honey", email:"xyz.com"},
+                    {name: "Krishanji", email:"krishanji.com"}
+                ]
+            };
+            var oModel=new JSONModel(oData);
+            this.getView().setModel(oModel);
+            console.log(this.getView().getModel().getData());
+        },
+        onSubmit:function(){
+            sap.m.MessageToast.show("Form submitted!");
+            this.byId('btn').setVisible(false);
+        }
+
+    });
+});
