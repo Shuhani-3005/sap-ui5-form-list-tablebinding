@@ -1,0 +1,34 @@
+<mvc:View xmlns:form="sap.ui.layout.form" controllerName="formlisttablebinding.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+
+    <form:SimpleForm title="User Info" editable="true">
+    <Label text="Name" />
+    <Input value="{student/name}" />
+    <Label text="ID" />
+    <Input value="{student/id}" />
+    </form:SimpleForm>
+    <Button text="Submit" id="btn" press="onSubmit"></Button>
+
+    <List headerText="List" items="{/detail}">
+    <StandardListItem title="{name}" description="{email}" />
+    </List>
+
+    <Table headerText="Table" items="{/detail}">
+    <columns>
+    <Column ><Text text="name" /></Column>
+    <Column ><Text text="email" /></Column>
+    </columns>
+    <items>
+    <ColumnListItem >
+    <cells>
+    <Text text="{name}"/>
+    <Text text="{email}"/>
+    </cells>
+    </ColumnListItem>
+    </items>
+    </Table>
+
+    </Page>
+</mvc:View>
